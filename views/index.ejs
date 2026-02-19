@@ -1,0 +1,68 @@
+<%- include('partials/header') %>
+
+    <header class="app-header">
+        <h1><i class="fas fa-rocket"></i> My Missions</h1>
+        <p>Organize your intergalactic adventures</p>
+    </header>
+
+    <main class="todo-card">
+        <section class="add-todo">
+            <form action="/add" method="POST">
+                <input type="text" name="task" placeholder="Enter a new mission..." required autocomplete="off">
+                <button type="submit"><i class="fas fa-plus"></i> Launch</button>
+            </form>
+        </section>
+
+        <nav class="filters">
+            <a href="/?filter=all" class="<%= currentFilter === 'all' ? 'active' : '' %>">
+                All <span class="count">
+                    <%= counts.all %>
+                </span>
+            </a>
+            <a href="/?filter=pending" class="<%= currentFilter === 'pending' ? 'active' : '' %>">
+                Pending <span class="count">
+                    <%= counts.pending %>
+                </span>
+            </a>
+            <a href="/?filter=completed" class="<%= currentFilter === 'completed' ? 'active' : '' %>">
+                Completed <span class="count">
+                    <%= counts.completed %>
+                </span>
+            </a>
+        </nav>
+
+        <ul class="task-list">
+            <% if (tasks.length===0) { %>
+                <li class="empty-state">
+                    <i class="fas fa-clipboard-check"></i>
+                    <p>No missions found here. Time for a space walk?</p>
+                </li>
+                <% } %>
+
+                    <% tasks.forEach(task=> { %>
+                        <li class="task-item <%= task.completed ? 'completed' : '' %>">
+                            <form action="/toggle/<%= task.id %>" method="POST" class="toggle-form">
+                                <button type="submit" class="checkbox">
+                                    <% if (task.completed) { %>
+                                        <i class="fas fa-check-circle"></i>
+                                        <% } else { %>
+                                            <i class="far fa-circle"></i>
+                                            <% } %>
+                                </button>
+                            </form>
+
+                            <span class="task-text">
+                                <%= task.text %>
+                            </span>
+
+                            <form action="/delete/<%= task.id %>" method="POST" class="delete-form">
+                                <button type="submit" class="delete-btn">
+                                    <i class="far fa-trash-alt"></i>
+                                </button>
+                            </form>
+                        </li>
+                        <% }) %>
+        </ul>
+    </main>
+
+    <%- include('partials/footer') %>
